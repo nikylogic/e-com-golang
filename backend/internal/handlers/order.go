@@ -8,6 +8,7 @@ import (
 	"ecom-backend/internal/models"
 
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm/clause"
 )
 
 type CheckoutInput struct {
@@ -41,7 +42,8 @@ func Checkout(c *gin.Context) {
 
 	for _, item := range cart.Items {
 		var product models.Product
-		if err := tx.First(&product, item.ProductID).Error; err != nil {
+		// Acquire a pessimistic lock on the row before reading/modifying stock
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&product, item.ProductID).Error; err != nil {
 			tx.Rollback()
 			c.JSON(http.StatusBadRequest, gin.H{"error": "Product no longer exists"})
 			return

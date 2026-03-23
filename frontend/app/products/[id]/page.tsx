@@ -6,6 +6,7 @@ import { ShoppingCart, ArrowLeft, ShieldCheck, Truck } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
+
 export default function ProductDetailsPage() {
   const { id } = useParams();
   const [product, setProduct] = useState<any>(null);
@@ -65,7 +66,7 @@ export default function ProductDetailsPage() {
         <ArrowLeft className="mr-2 h-4 w-4" />
         Back to Catalog
       </Link>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
         <div className="bg-muted/30 rounded-3xl aspect-square flex items-center justify-center p-8 overflow-hidden relative">
           {product.image_url ? (
@@ -79,20 +80,22 @@ export default function ProductDetailsPage() {
             </div>
           )}
         </div>
-        
+
         <div className="flex flex-col justify-center space-y-8">
           <div>
             <div className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-widest mb-4 bg-primary/5 text-primary">
               Premium Collection
             </div>
             <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">{product.name}</h1>
-            <p className="text-3xl font-bold text-primary">${parseFloat(product.price).toFixed(2)}</p>
+            <p className="text-3xl font-bold text-primary">${parseFloat(product.price)}</p>
+            <p className="text-2x1 font-bold text-primary">{Date.now().toString()}</p>
+            <p className="text-2x1 font-bold text-primary">{Date.now().toString()}</p>
           </div>
-          
+
           <p className="text-lg text-muted-foreground leading-relaxed">
             {product.description}
           </p>
-          
+
           <div className="flex items-center gap-6 py-4 border-y">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
@@ -113,11 +116,11 @@ export default function ProductDetailsPage() {
               </div>
             </div>
           </div>
-          
+
           <div className="pt-2">
-            <Button 
-              size="lg" 
-              className="w-full h-14 text-lg rounded-full font-semibold shadow-xl shadow-primary/20" 
+            <Button
+              size="lg"
+              className="w-full h-14 text-lg rounded-full font-semibold shadow-xl shadow-primary/20"
               onClick={handleAddToCart}
               disabled={product.stock === 0 || adding}
             >
@@ -130,7 +133,7 @@ export default function ProductDetailsPage() {
             <p className="text-center text-sm text-muted-foreground mt-4">
               {product.stock > 0 ? (
                 <span className={product.stock <= 5 ? "text-destructive font-bold" : ""}>
-                   {product.stock} items left in stock
+                  {product.stock} items left in stock
                 </span>
               ) : "Currently unavailable"}
             </p>

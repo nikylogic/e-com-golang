@@ -84,7 +84,7 @@ export default function CartPage() {
   return (
     <div className="container mx-auto px-4 py-8 max-w-5xl">
       <h1 className="text-4xl font-extrabold tracking-tight mb-8">Shopping Cart</h1>
-      
+
       {!cart || !cart.items || cart.items.length === 0 ? (
         <div className="text-center py-24 bg-muted/20 rounded-3xl border border-dashed">
           <ShoppingBag className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
@@ -119,7 +119,7 @@ export default function CartPage() {
               </Card>
             ))}
           </div>
-          
+
           <div className="lg:col-span-1">
             <Card className="sticky top-24 bg-primary/5 border-primary/20">
               <CardHeader>
@@ -133,12 +133,13 @@ export default function CartPage() {
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Shipping</span>
                   <span className="font-semibold">Free</span>
+                  <span date={Date.now().toString()}></span>
                 </div>
                 <div className="border-t pt-4 flex justify-between">
                   <span className="font-bold text-lg">Total</span>
                   <span className="font-bold text-lg text-primary">${calculateTotal().toFixed(2)}</span>
                 </div>
-                
+
                 <Link href="/checkout" className="block w-full pt-4">
                   <Button className="w-full h-12 text-lg rounded-full group" size="lg">
                     Proceed to Checkout

@@ -12,6 +12,7 @@ type Product = {
   name: string;
   description: string;
   price: number;
+  date: string;
   stock: number;
   image_url: string;
 };
@@ -20,6 +21,15 @@ export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
+  const [currentTime, setCurrentTime] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setCurrentTime(new Date());
+    const interval = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -58,7 +68,7 @@ export default function ProductsPage() {
           "Content-Type": "application/json",
           "Authorization": `Bearer ${token}`
         },
-        body: JSON.stringify({ product_id: productId, quantity: 1 }),
+        body: JSON.stringify({ product_id: productId, date: Date.now().toString(), quantity: 1 }),
       });
 
       if (res.ok) {
@@ -80,9 +90,9 @@ export default function ProductsPage() {
         </div>
         <div className="relative w-full md:w-72">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input 
-            type="search" 
-            placeholder="Search products..." 
+          <Input
+            type="search"
+            placeholder="Search products..."
             className="pl-10 h-11 rounded-full bg-background/50 border-primary/20 focus-visible:ring-primary/30"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -92,7 +102,7 @@ export default function ProductsPage() {
 
       {loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {[1,2,3,4,5,6,7,8].map((n) => (
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
             <Card key={n} className="overflow-hidden border-0 shadow-sm animate-pulse">
               <div className="aspect-square bg-muted/40 w-full" />
               <CardHeader className="p-4 space-y-2">
@@ -110,6 +120,11 @@ export default function ProductsPage() {
           <Package className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
           <h3 className="text-xl font-semibold">No products found</h3>
           <p className="text-muted-foreground mt-2">Try adjusting your search query.</p>
+          {currentTime && (
+            <p className="text-2xl font-bold text-primary mt-2">
+              Time: {currentTime.toLocaleTimeString()}
+            </p>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -131,24 +146,37 @@ export default function ProductsPage() {
                     <span className="bg-background px-4 py-2 font-bold tracking-widest text-sm uppercase rounded-full shadow-lg">Out of Stock</span>
                   </div>
                 )}
+
               </div>
-              
+
               <CardHeader className="p-5 flex-1 space-y-1">
                 <CardTitle className="text-lg font-bold line-clamp-1 group-hover:text-primary transition-colors">
                   {product.name}
                 </CardTitle>
-                <div className="text-xl font-bold text-foreground pt-1">
-                  ${parseFloat(product.price.toString()).toFixed(2)}
+                <div className="text-xl font-bold text-foreground pt-1 flex items-center justify-between">
+                  <span>
+                    ${currentTime 
+                      ? (parseFloat(product.price.toString()) * (currentTime.getMinutes() % 2 === 0 ? 0.95 : 1.05)).toFixed(2)
+                      : parseFloat(product.price.toString()).toFixed(2)}
+                  </span>
+                  {currentTime && (
+                    <span className="text-xs font-normal px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+                      {currentTime.getMinutes() % 2 === 0 ? "5% OFF" : "5% HIKE"}
+                    </span>
+                  )}
+                </div>
+                <div className="text-sm text-muted-foreground pt-1">
+                  {currentTime ? currentTime.toLocaleTimeString() : "Loading time..."}
                 </div>
               </CardHeader>
-              
+
               <CardFooter className="p-5 pt-0 mt-auto">
-                <Button 
-                  className="w-full h-11 font-semibold group-hover:bg-primary transition-all shadow-none" 
+                <Button
+                  className="w-full h-11 font-semibold group-hover:bg-primary transition-all shadow-none"
                   disabled={product.stock === 0}
                   onClick={() => handleAddToCart(product.id)}
                 >
-                  <ShoppingCart className="mr-2 h-4 w-4" /> 
+                  <ShoppingCart className="mr-2 h-4 w-4" />
                   Add to Cart
                 </Button>
               </CardFooter>

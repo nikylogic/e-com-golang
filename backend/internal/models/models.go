@@ -24,6 +24,7 @@ type Product struct {
 	Description string         `gorm:"type:text" json:"description"`
 	Price       float64        `gorm:"not null" json:"price"`
 	Stock       int            `gorm:"not null;default:0" json:"stock"`
+	Date        string         `gorm:"not null" json:"date"`
 	ImageURL    string         `gorm:"size:512" json:"image_url"`
 	CreatedAt   time.Time      `json:"created_at"`
 	UpdatedAt   time.Time      `json:"updated_at"`
@@ -32,11 +33,11 @@ type Product struct {
 
 // Cart Model
 type Cart struct {
-	ID        uint           `gorm:"primaryKey" json:"id"`
-	UserID    uint           `gorm:"index" json:"user_id"`
-	Items     []CartItem     `gorm:"foreignKey:CartID" json:"items"`
-	CreatedAt time.Time      `json:"created_at"`
-	UpdatedAt time.Time      `json:"updated_at"`
+	ID        uint       `gorm:"primaryKey" json:"id"`
+	UserID    uint       `gorm:"index" json:"user_id"`
+	Items     []CartItem `gorm:"foreignKey:CartID" json:"items"`
+	CreatedAt time.Time  `json:"created_at"`
+	UpdatedAt time.Time  `json:"updated_at"`
 }
 
 // CartItem Model
